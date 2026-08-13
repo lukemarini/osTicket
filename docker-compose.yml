@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mariadb:10.6
+    container_name: osticket-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+
+  osticket:
+    build: .
+    container_name: osticket-app
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php-errors.ini:/usr/local/etc/php/conf.d/zz-errors.ini
+
+volumes:
+  db_data:
