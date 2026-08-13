@@ -22,22 +22,24 @@ flowchart TD
 ```
 
 ## Tech Stack
-Ubuntu Server 24.04 LTS: VM operating system
-VirtualBox: virtualization, bridged networking 
-Docker & Docker Compose: multi-container orchestration
-Custom Dockerfile: PHP 8.2 + Apache image
-MariaDB 10.6: database backend
-osTicket: open-source help desk / ticketing application
-SSH: remote administration
+
+- Ubuntu Server 24.04 LTS: VM operating system
+- VirtualBox: virtualization, bridged networking 
+- Docker & Docker Compose: multi-container orchestration
+- Custom Dockerfile: PHP 8.2 + Apache image
+- MariaDB 10.6: database backend
+- osTicket: open-source help desk / ticketing application
+- SSH: remote administration
 
 ## What I Configured
-Set up an Ubuntu Server VM with bridged networking
-Configured SSH remote access with OpenSSH server 
-Installed and configured Docker Engine on the VM
-Wrote a custom Dockerfile to build a PHP 8.2 + Apache image with the required extensions and osTicket pulled directly from its official GitHub release
-Wrote a docker-compose.yml orchestrating the app container and a MariaDB container on a shared network
-Ran osTicket's web-based installer to configure the database connection, admin account, and help desk settings
-Diagnosed and resolved deployment issues
+
+- Set up an Ubuntu Server VM with bridged networking
+- Configured SSH remote access with OpenSSH server 
+- Installed and configured Docker Engine on the VM
+- Wrote a custom Dockerfile to build a PHP 8.2 + Apache image with the required extensions and osTicket pulled directly from its official GitHub release
+- Wrote a docker-compose.yml orchestrating the app container and a MariaDB container on a shared network
+- Ran osTicket's web-based installer to configure the database connection, admin account, and help desk settings
+- Diagnosed and resolved deployment issues
 
 ## Problems I Ran Into and How I Fixed Them
 
@@ -54,11 +56,12 @@ The install form submission failed with a generic 500 error and no details. The 
 Once error logging was working, I found the error: Access denied for user 'osticket'@'...' (using password: YES). The cause was that MariaDB only initializes its user/database/password on the first ever startup with an empty data volume. Earlier failed attempts had already created that volume with different credentials, so later changes to the Compose file's environment variables were ignored. The fix was docker compose down -v to remove the stale volume, then a re-initialization with the correct credentials
 
 ## Skills Demonstrated
-Linux server provisioning and remote administration via SSH
-Docker containerization: writing a Dockerfile from scratch, multi-container orchestration with Compose
-Debugging methodology: moving from a generic error to a root cause by enabling proper logging
-Understanding of Docker volume persistence and its effect on stateful services like databases
-Networking fundamentals: bridged adapters, LAN IP addressing, port mapping
+
+- Linux server provisioning and remote administration via SSH
+- Docker containerization: writing a Dockerfile from scratch, multi-container orchestration with Compose
+- Debugging methodology: moving from a generic error to a root cause by enabling proper logging
+- Understanding of Docker volume persistence and its effect on stateful services like databases
+- Networking fundamentals: bridged adapters, LAN IP addressing, port mapping
 
 ## Notes
 
