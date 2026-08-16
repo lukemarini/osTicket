@@ -44,16 +44,16 @@ flowchart TD
 ## Problems I Ran Into and How I Fixed Them
 
 1. Docker Hub image 
-My original plan relied on a pre-built osTicket Docker image (tiredofit/osticket). The pull failed with pull access denied. I found the GitHub repo had been archived and its image removed from Docker Hub entirely. I switched to a different community image, then finally I decided to build my own image from a Dockerfile instead
+- My original plan relied on a pre-built osTicket Docker image (tiredofit/osticket). The pull failed with pull access denied. I found the GitHub repo had been archived and its image removed from Docker Hub entirely. I switched to a different community image, then finally I decided to build my own image from a Dockerfile instead
 
 2. PHP version incompatibility 
-The first image I built used PHP 8.1, but osTicket's installer requires PHP 8.2+. I updated the Dockerfile's base image and rebuilt
+- The first image I built used PHP 8.1, but osTicket's installer requires PHP 8.2+. I updated the Dockerfile's base image and rebuilt
 
 3. Silent PHP fatal error
-The install form submission failed with a generic 500 error and no details. The default PHP configuration in the base image had error logging disabled. I created a custom php.ini override (display_errors, log_errors, error_log directed to stderr) and mounted it into the container via Docker Compose, which showed the actual fatal error in the container logs
+- The install form submission failed with a generic 500 error and no details. The default PHP configuration in the base image had error logging disabled. I created a custom php.ini override (display_errors, log_errors, error_log directed to stderr) and mounted it into the container via Docker Compose, which showed the actual fatal error in the container logs
 
 4. Database authentication failure after credential changes 
-Once error logging was working, I found the error: Access denied for user 'osticket'@'...' (using password: YES). The cause was that MariaDB only initializes its user/database/password on the first ever startup with an empty data volume. Earlier failed attempts had already created that volume with different credentials, so later changes to the Compose file's environment variables were ignored. The fix was docker compose down -v to remove the stale volume, then a re-initialization with the correct credentials
+- Once error logging was working, I found the error: Access denied for user 'osticket'@'...' (using password: YES). The cause was that MariaDB only initializes its user/database/password on the first ever startup with an empty data volume. Earlier failed attempts had already created that volume with different credentials, so later changes to the Compose file's environment variables were ignored. The fix was docker compose down -v to remove the stale volume, then a re-initialization with the correct credentials
 
 ## Skills Demonstrated
 
